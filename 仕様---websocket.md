@@ -86,9 +86,9 @@ From:`string`
 ### 正解情報
 Type: `CorrectAnswer`
 
-Data: `{"content":"string"}`
+Data: `{"content":"string", "receivedPoints":"int"}`
 
 From:`None`
 
-例: `{"CorrectAnswer":{"content":"333m"}}`
+例: `{"CorrectAnswer":{"content":"333m", "receivedPoints":0}}`
 
