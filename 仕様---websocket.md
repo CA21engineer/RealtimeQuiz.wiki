@@ -16,9 +16,13 @@
 ### 回答受付時
 - 子が回答を編集する度に[回答情報](#回答情報)受信
 
+
+### 回答審査時
+- 子の回答のなかで[正解とする物](#正解とする物)を選び送信
+
 ### 解答発表時
-- 子の回答のなかで正解とする物を選び送信
 - 子全員に[正解情報](#正解情報)送信
+いわゆる一斉にオープン
 
 ## 子
 ### ルーム入室時
@@ -56,6 +60,8 @@ Dataをそのまま送信
 
 
 ### 参加者情報
+**ReceiveOnly**
+
 Type: `ConnectionOpened`
 
 Data: `[{"accountId":"string", "accountName":"string", "score":"int"}]`
@@ -65,6 +71,8 @@ From: `None`
 例: `{"ConnectionOpened":[{"accountId":"admin", "accountName":"admin_name", "score":10}]}`
 
 ### 問題情報
+**Send & Receive**
+
 Type: `Quiz`
 
 Data: `{"content":"string", "points":"int"}`
@@ -74,6 +82,8 @@ From: `None`
 例: `{"Quiz":{"content":"東京タワーの高さは？", "points":10}}`
 
 ### 回答情報
+**Send & Receive**
+
 Type: `Answer`
 
 Data: `{"content":"string"}`
@@ -83,7 +93,21 @@ From:`string`
 例: `{"Answer":{"content":"334?"}, "from":"child1_id"}`
 
 
+### 正解とする物
+**SendOnly**
+
+Type: `CorrectAnswerAccount`
+
+Data: `[{"accountId":"string"}]`
+
+From:`None`
+
+例: `{"CorrectAnswerAccount":[{"accountId":"string"}]}`
+
+
 ### 正解情報
+**Send & Receive**
+
 Type: `CorrectAnswer`
 
 Data: `{"content":"string", "receivedPoints":"int"}`
