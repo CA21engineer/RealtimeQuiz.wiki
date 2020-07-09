@@ -14,7 +14,7 @@ Response:
 ```
 
 ### 作成一覧取得
-`GET /api/room/accountId/{accountId}
+`GET /api/room/accountId/{accountId}`
 
 Response:
 ```
@@ -28,7 +28,7 @@ Response:
 ```
 
 ### 作成
-`POST /api/room/accountId/{accountId}
+`POST /api/room/accountId/{accountId}`
 
 Request Body:
 ```
