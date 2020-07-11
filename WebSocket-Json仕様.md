@@ -19,7 +19,7 @@
 #### サーバからブラウザへ
 ```
 {
-    'type': 'PlayerList',
+    'type': 'Status',
 ​
     'data': {
         // 今の状態を示す
