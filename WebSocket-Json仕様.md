@@ -26,7 +26,6 @@
         'currentStatus': 'WAITING_QUESTION' | 'CLOSE_ANSWER' | 'OPEN_ANSWER' | 'OPEN_AGGRIGATE',
     
         'currentQuestion': string | null    // 今出ている問題 CLOSE_ANSWER, OPEN_ANSWER, OPEN_AGGRIGATEの時必須
-        'currentTimeLimit': number | null   // 制限時間 ただし、毎秒送信しなくて良い
     
         'players': [
             // プレイヤーの数だけ下のオブジェクトが増える
