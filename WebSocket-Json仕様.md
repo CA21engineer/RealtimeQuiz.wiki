@@ -17,13 +17,13 @@
 (none)
 ​
 #### サーバからブラウザへ
-```
+```javascript
 {
     'type': 'Status',
 ​
     'data': {
         // 今の状態を示す
-        'currentStatus': 'WAITING_QUESTION' | 'CLOSE_ANSWER' | 'OPEN_ANSWER' | 'OPEN_AGGRIGATE',
+        'currentStatus': 'WAITING_QUESTION' | 'CLOSE_ANSWER' | 'OPEN_ANSWER' | 'OPEN_AGGREGATE',
     
         'currentQuestion': string | null    // 今出ている問題 CLOSE_ANSWER, OPEN_ANSWER, OPEN_AGGRIGATEの時必須
     
@@ -32,12 +32,12 @@
             {
                 'id': string                // 一意なID
                 'name': string              // ニックネーム
-                'isAdmin': boolean          // 管理側かどうか
-                'isSpectator': boolean      // 観戦者かどうか   
+                'role': 'admin' | 'player' | 'spectator' // プレイヤータイプ
                 'stars': number             // 星の数
                 'answer': string | null,    // プレイヤーが解答した内容
                 'isAnswered': boolean,      // このプレイヤーが解答したか
                 'alterStars': number | null // 変更されたスターの数 'OPEN_AGGRIGATE' の時必須
+                'connectionStatus': 'online' | 'offline' // 接続されているかどうか
             }
         ]
     }
@@ -51,9 +51,9 @@
 ブラウザがURLを開き、プレイヤー名を入力・決定したとき。
 ​
 ##### ブラウザからサーバへ 
-```
+```javascript
 {
-    'type': 'changeName',
+    'type': 'ChangeName',
 ​
     'data': {
         'accountName': string,
@@ -71,9 +71,9 @@
 * 管理者側 `isAdmin` に限って叩ける
 ​
 ##### ブラウザからサーバへ
-```
+```javascript
 {
-    'type': 'setQuestion',
+    'type': 'SetQuestion',
 ​
     'data': {
         'question': string,
@@ -96,9 +96,9 @@
 ##### サーバからブラウザへ
 * 時間切れ時
 ​
-```
+```javascript
 {
-    'type': 'forceSendAnswer'
+    'type': 'ForceSendAnswer'
 }
 ```
 ​
@@ -106,9 +106,9 @@
 * 時間切れ時にサーバから強制解答送信指示をもらった時
 * プレイヤーが `解答する` ボタンを押した時
 ​
-```
+```javascript
 {
-    'type': 'setAnswer',
+    'type': 'SetAnswer',
     'data': {
         'answer': string,
     }
@@ -124,9 +124,9 @@
 ##### ブラウザからサーバへ
 * 管理者側 `isAdmin` に限って叩ける
 ​
-```
+```javascript
 {
-    'type': 'openAnswers'
+    'type': 'OpenAnswers'
 }
 ```
 ​
@@ -135,7 +135,7 @@
 ​
 *ステータス情報* の `currentStatus` で代用する。
 ​
-サーバが `openAnswers` を受信後ステータス情報の `currentStatus` を `OPEN_ANSWER` に変更し再送する。
+サーバが `OpenAnswers` を受信後ステータス情報の `currentStatus` を `OPEN_ANSWER` に変更し再送する。
 ​
 ##### ブラウザからサーバへ
 (none)
@@ -147,9 +147,9 @@
 ##### ブラウザからサーバへ
 * 管理者側 `isAdmin` に限って叩ける
 ​
-```
+```javascript
 {
-    'type': 'setAlterStars',
+    'type': 'SetAlterStars',
 ​
     'data': {
         'alterStars': [
@@ -167,16 +167,16 @@
 ​
 *ステータス情報* の `currentStatus` で代用する。
 ​
-サーバが `setAlterStars` を受信後ステータス情報の `currentStatus` を `OPEN_AGGRIGATE` に変更し再送する。
+サーバが `SetAlterStars` を受信後ステータス情報の `currentStatus` を `OPEN_AGGREGATE` に変更し再送する。
 ​
 #### 結果発表終了 & 次の問題へ
 ​
 ##### ブラウザからサーバへ
 * 管理者側 `isAdmin` に限って叩ける
 ​
-```
+```javascript
 {
-    'type': 'goToNextQuestion',
+    'type': 'GoToNextQuestion',
 }
 ```
 ​
