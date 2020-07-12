@@ -22,8 +22,8 @@
     'type': 'Status',
 ​
     'data': {
-        // 今の状態を示す
-        'currentStatus': 'WAITING_QUESTION' | 'CLOSE_ANSWER' | 'OPEN_ANSWER' | 'OPEN_AGGREGATE',
+        // 今の状態を示す   問題待ち              解答待ち             解答締め切り       解答オープン      結果発表
+        'currentStatus': 'WAITING_QUESTION' | 'WAITING_ANSWER' | 'CLOSE_ANSWER' | 'OPEN_ANSWER' | 'OPEN_AGGRIGATE',
     
         'currentQuestion': string | null    // 今出ている問題 CLOSE_ANSWER, OPEN_ANSWER, OPEN_AGGRIGATEの時必須
     
@@ -90,11 +90,12 @@
 ​
 ### 問題解答待ち状態
 ​
-#### 解答送信
-プレイヤーの解答を送信する。
-​
+#### 解答締め切り
+プレイヤーの解答を締め切りする
+​まだ解答を送信していないプレイヤーは強制的に今入力されている内容を送信する
+
 ##### サーバからブラウザへ
-* 時間切れ時
+* 解答締め切り時
 ​
 ```javascript
 {
@@ -103,7 +104,7 @@
 ```
 ​
 ##### ブラウザからサーバへ
-* 時間切れ時にサーバから強制解答送信指示をもらった時
+* 解答締め切り時にサーバから強制解答送信指示をもらった時
 * プレイヤーが `解答する` ボタンを押した時
 ​
 ```javascript
@@ -175,7 +176,7 @@
 * 管理者側 `isAdmin` に限って叩ける
 ​
 ```javascript
-{
+{　
     'type': 'GoToNextQuestion',
 }
 ```
