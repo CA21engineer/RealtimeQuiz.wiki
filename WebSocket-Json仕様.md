@@ -56,8 +56,7 @@
     'type': 'ChangeName',
 ​
     'data': {
-        'accountName': string,
-        'isSpectator': boolean,
+        'accountName': string
     }
 }
 ```
