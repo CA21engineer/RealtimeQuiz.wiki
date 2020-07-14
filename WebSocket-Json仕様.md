@@ -23,9 +23,9 @@
 ​
     'data': {
         // 今の状態を示す   問題待ち              解答待ち             解答締め切り       解答オープン      結果発表
-        'currentStatus': 'WAITING_QUESTION' | 'WAITING_ANSWER' | 'CLOSE_ANSWER' | 'OPEN_ANSWER' | 'OPEN_AGGRIGATE',
+        'currentStatus': 'WAITING_QUESTION' | 'WAITING_ANSWER' | 'CLOSE_ANSWER' | 'OPEN_ANSWER' | 'OPEN_AGGREGATE',
     
-        'currentQuestion': string | null    // 今出ている問題 CLOSE_ANSWER, OPEN_ANSWER, OPEN_AGGRIGATEの時必須
+        'currentQuestion': string | null    // 今出ている問題 CLOSE_ANSWER, OPEN_ANSWER, OPEN_AGGREGATEの時必須
     
         'players': [
             // プレイヤーの数だけ下のオブジェクトが増える
