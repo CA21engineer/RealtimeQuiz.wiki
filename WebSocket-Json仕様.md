@@ -76,6 +76,7 @@
 ​
     'data': {
         'question': string,
+        'correctAnswer': string | null
     }
 }
 ```
